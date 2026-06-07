@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Editor</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">📝 PDF&nbsp;Editor</div>
+
+    <label class="btn primary">
+      Open PDF
+      <input id="fileInput" type="file" accept="application/pdf" hidden>
+    </label>
+
+    <div class="pager" id="pager" hidden>
+      <button class="btn" id="prevBtn">‹</button>
+      <span id="pageLabel">— / —</span>
+      <button class="btn" id="nextBtn">›</button>
+    </div>
+
+    <div class="zoom" id="zoomWrap" hidden>
+      <button class="btn" id="zoomOut">−</button>
+      <span id="zoomLabel">100%</span>
+      <button class="btn" id="zoomIn">+</button>
+    </div>
+
+    <div class="spacer"></div>
+
+    <span id="status" class="status"></span>
+    <button class="btn" id="saveBtn" disabled>Apply edits</button>
+    <button class="btn primary" id="downloadBtn" disabled>Download</button>
+  </header>
+
+  <main id="stage" class="stage">
+    <div id="dropHint" class="drop-hint">
+      <div class="drop-card">
+        <h1>Edit text in any PDF</h1>
+        <p>Click <b>Open PDF</b> or drop a file here.</p>
+        <p class="muted">Click any line of text to edit it in place — the original
+           font, size, colour and position are preserved.</p>
+      </div>
+    </div>
+    <div id="pageWrap" class="page-wrap" hidden>
+      <img id="pageImg" class="page-img" alt="pdf page">
+      <div id="overlay" class="overlay"></div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/static/js/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+:root {
+  --bg: #1f2430;
+  --panel: #2b313f;
+  --border: #3a4252;
+  --text: #e6e9ef;
+  --muted: #9aa3b2;
+  --accent: #4c8dff;
+  --accent-hover: #3a7af0;
+  --edit: #ffd34d;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body { display: flex; flex-direction: column; }
+
+/* ---------------------------------------------------------------- toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  flex: 0 0 auto;
+  z-index: 10;
+}
+.brand { font-weight: 700; font-size: 15px; margin-right: 6px; }
+.spacer { flex: 1; }
+.status { color: var(--muted); font-size: 13px; min-width: 80px; text-align: right; }
+
+.btn {
+  background: #353c4c;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 13px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .12s, opacity .12s;
+  user-select: none;
+}
+.btn:hover { background: #404859; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.primary { background: var(--accent); border-color: var(--accent); }
+.btn.primary:hover { background: var(--accent-hover); }
+
+.pager, .zoom { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.pager span, .zoom span { min-width: 54px; text-align: center; color: var(--muted); }
+
+/* ------------------------------------------------------------------ stage */
+.stage {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 28px;
+}
+
+.drop-hint { display: flex; align-items: center; justify-content: center; height: 100%; width: 100%; }
+.drop-card {
+  text-align: center;
+  border: 2px dashed var(--border);
+  border-radius: 16px;
+  padding: 48px 64px;
+  background: var(--panel);
+}
+.drop-card h1 { margin: 0 0 12px; font-size: 24px; }
+.drop-card p { margin: 6px 0; color: var(--text); }
+.muted { color: var(--muted) !important; font-size: 13px; max-width: 380px; }
+
+/* ----------------------------------------------------------- page + overlay */
+.page-wrap {
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0,0,0,.5);
+  background: #fff;
+  line-height: 0;
+}
+.page-img { display: block; user-select: none; }
+
+.overlay { position: absolute; inset: 0; }
+
+.span-box {
+  position: absolute;
+  cursor: text;
+  border-radius: 2px;
+  transition: background .1s, box-shadow .1s;
+}
+.span-box:hover { background: rgba(76,141,255,.18); box-shadow: 0 0 0 1px rgba(76,141,255,.5); }
+.span-box.edited { background: rgba(255,211,77,.22); box-shadow: 0 0 0 1px var(--edit); }
+
+/* the live editable input that sits exactly over a span */
+.span-edit {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: 2px solid var(--accent);
+  border-radius: 2px;
+  background: rgba(255,255,255,.96);
+  color: #000;
+  white-space: pre;
+  overflow: visible;
+  line-height: 1;
+  z-index: 5;
+  box-shadow: 0 2px 14px rgba(0,0,0,.35);
+}
+
+/* ------------------------------------------------------------------- toast */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #11151d;
+  color: #fff;
+  border: 1px solid var(--border);
+  padding: 10px 18px;
+  border-radius: 9px;
+  font-size: 13px;
+  z-index: 50;
+  box-shadow: 0 8px 30px rgba(0,0,0,.5);
+}
